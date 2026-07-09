@@ -12,25 +12,25 @@ function DeskTopNav({ currentY }) {
       item: "Watching",
       bgColor: "darkBlueBG",
 
-      navigateTo: "/watching",
+      navigateTo: "/watchList/watching",
     },
     {
       item: "PlanToWatch",
       bgColor: "darkBG",
       Selected: false,
 
-      navigateTo: "/planToWatch",
+      navigateTo: "/watchList/planToWatch",
     },
     {
       item: "Completed",
       bgColor: "darkBlueBG",
 
-      navigateTo: "/completed",
+      navigateTo: "/watchList/completed",
     },
     {
       item: "Favourite`s",
       bgColor: "darkBG",
-      navigateTo: "/favourites",
+      navigateTo: "/watchList/favourites",
     },
   ];
   return (

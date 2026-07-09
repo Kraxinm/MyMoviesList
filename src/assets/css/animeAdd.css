@@ -1,0 +1,48 @@
+#addTofavourites {
+  color: #ff0000;
+  background-color: white;
+}
+#addTocompleted {
+  color: #00c853;
+  background-color: white;
+}
+#addToplanToWatch {
+  color: #ffc107;
+  background-color: white;
+}
+#addTowatching {
+  color: #5c9dd5;
+  background-color: white;
+}
+.addIcon {
+  color: #6c5ce7;
+  border-radius: 50%;
+  background-color: white;
+}
+/* aniOVr  */
+.aniOvrAddDiv {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: row-reverse;
+  transform: translateY(-40px);
+
+  margin-top: 10px;
+}
+
+.ovrAddToWhat {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+}
+
+.allAddIcons {
+  background-color: white;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 0;
+}
+.iconButtons {
+  padding: 0;
+}

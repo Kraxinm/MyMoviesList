@@ -72,12 +72,12 @@ function AnimeCard({ animeToRender, cardVariants, isRecomendation }) {
             </span>
             <span>
               {" "}
-              <BsFillBadgeCcFill />{" "}
+              <BsFillBadgeCcFill className="episodesIcon" />{" "}
               {animeToRender.episodes ? animeToRender.episodes : "N/A"}
             </span>
             <span>
               {" "}
-              <BsFillStarFill />{" "}
+              <BsFillStarFill className={"averageScoreIcon"} />{" "}
               {animeToRender.averageScore ? animeToRender.averageScore : "N/A"}
             </span>
           </div>

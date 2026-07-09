@@ -1,7 +1,10 @@
 .animeCardRow {
   display: grid;
 
-  grid-template-columns: repeat(auto-fill, minmax(max(100px, 100% / 7), 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(100px, min(250px, 100% / 7)), 1fr)
+  );
 
   justify-items: stretch;
 
@@ -28,10 +31,12 @@
 
   margin-bottom: 40px;
 }
+
 @media (max-width: 950px) {
   .recomendationRow {
-    grid-template-columns: repeat(6, 30%);
-    overflow: scroll;
+    grid-template-columns: repeat(6, clamp(20%, 23%, 30%));
+    overflow: auto;
     overflow-y: hidden;
+    overscroll-behavior: contain;
   }
 }

@@ -36,28 +36,28 @@ function MobileNavBar({ currentY }) {
       bgColor: "darkBlueBG",
       Selected: currentRoute.pathname === "/watching" ? true : false,
       icon: IoTv,
-      navigateTo: "/watching",
+      navigateTo: "/watchList/watching",
     },
     {
       item: "PlanToWatch",
       bgColor: "darkBG",
       Selected: currentRoute.pathname === "/planToWatch" ? true : false,
       icon: IoBookmarks,
-      navigateTo: "/planToWatch",
+      navigateTo: "/watchList/planToWatch",
     },
     {
       item: "Completed",
       bgColor: "darkBlueBG",
       Selected: currentRoute.pathname === "/completed" ? true : false,
       icon: IoCheckmarkCircleSharp,
-      navigateTo: "/completed",
+      navigateTo: "/watchList/completed",
     },
     {
       item: "Favourite`s",
       bgColor: "darkBG",
       Selected: currentRoute.pathname === "/favourites" ? true : false,
       icon: IoHeart,
-      navigateTo: "/favourites",
+      navigateTo: "/watchList/favourites",
     },
   ]);
   function handleTheme() {
@@ -76,6 +76,7 @@ function MobileNavBar({ currentY }) {
           <GiHamburgerMenu
             className="GiHamburgerMenu"
             onClick={() => setShowMenu((prev) => !prev)}
+            size={18}
           />
           <Link to={"/"}>
             <img

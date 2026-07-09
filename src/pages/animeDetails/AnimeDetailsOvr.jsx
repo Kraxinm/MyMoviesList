@@ -1,6 +1,6 @@
 import "../../assets/css/animeDetOvr.css";
 import AnimeDetRecomendation from "./AnimeDetRecomendations";
-
+import DOMPurify from "dompurify";
 import { IsMobileContext } from "../../App";
 import { useContext, useEffect, useRef, useState } from "react";
 import AnimeAdd from "../../components/anime/AnimeAdd";
@@ -8,18 +8,17 @@ import { motion } from "motion/react";
 import AnimeCardNotification from "../../components/anime/AnimeCardNotification";
 
 import AnimeDetailsChractersOvr from "./AnimeDetailsOvrChracters";
+import useVerticalToHorizontal from "../../components/hooks/useVerticalToHorizontal";
 
 function AnimeDetailsOvr({ animeData }) {
   animeData.description =
-    (animeData.description && animeData.description.replace(/<[^>]*>/g, "")) ||
-    "No Description Found";
+    (animeData.description && animeData.description) || "No Description Found";
+  const cleanDescription = DOMPurify.sanitize(animeData.description);
   const { setIsNavBarTransparent, notificationKey } =
     useContext(IsMobileContext);
   const descRef = useRef(null);
-  const [descLine, setDescLine] = useState(false);
-  const [descLineControl, setDescLineControl] = useState(true);
-  const isManuallyExpended = useRef(false);
 
+  const [ovrStatsEl, setOvrStatsEl] = useState(null);
   const generalStats = [
     { label: "Format", value: animeData.format ?? "N/A" },
     { label: "Status", value: animeData.status ?? "N/A" },
@@ -74,6 +73,7 @@ function AnimeDetailsOvr({ animeData }) {
       observer.disconnect();
     };
   }, []);
+  useVerticalToHorizontal({ elementRef: ovrStatsEl });
   return (
     <div className="animeDetOvr">
       <motion.div
@@ -91,48 +91,37 @@ function AnimeDetailsOvr({ animeData }) {
           <AnimeAdd animeOvrOrno={true} animeToRender={animeData} />
           <AnimeCardNotification key={notificationKey} />
         </motion.div>
+
         <div className="titleAndDesc">
+          <div className="genres">
+            {animeData.genres.map((item, index) => {
+              return (
+                <motion.button key={index} className="btnPills" tabIndex={-1}>
+                  {" "}
+                  {item}
+                </motion.button>
+              );
+            })}
+          </div>
           <h4 className="animeTitle">
             {animeData.title.english || animeData.title.romaji}
           </h4>
           <h4 className="animeTitle">
             Studio: {animeData.studios?.nodes[0]?.name}
           </h4>
+          <h4 className="animeTitle">Description :</h4>
           <div className="descBox">
             <motion.p
-              className={`animeDesc ${descLineControl && "descLineControl"}`}
+              className={`animeDesc`}
               ref={descRef}
-            >
-              {animeData.description}
-            </motion.p>
+              dangerouslySetInnerHTML={{ __html: cleanDescription }}
+            ></motion.p>
           </div>
-          {descLine && (
-            <motion.button
-              className={`descBtn`}
-              whileHover={{ scale: 1.1 }}
-              onClick={() => {
-                isManuallyExpended.current = true;
-                setDescLineControl((prev) => !prev);
-              }}
-            >
-              {descLineControl ? "showMore" : "ShowLess"}
-            </motion.button>
-          )}
         </div>
       </div>
 
-      <div className="genres listPadding">
-        {animeData.genres.map((item, index) => {
-          return (
-            <motion.button key={index} className="btnPills">
-              {" "}
-              {item}
-            </motion.button>
-          );
-        })}
-      </div>
       <div className="bottomGrid listPadding">
-        <div className="ovrStats listPadding">
+        <div className="ovrStats listPadding" ref={setOvrStatsEl}>
           {generalStats.map((item, index) => {
             return (
               <div className="statPillsBox" key={index}>

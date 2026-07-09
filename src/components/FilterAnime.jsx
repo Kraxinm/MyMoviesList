@@ -4,7 +4,7 @@ import { CiSquareRemove } from "react-icons/ci";
 
 import { AnimatePresence, motion, scale } from "motion/react";
 import { use, useEffect, useState } from "react";
-import MapFilterOptions from "./hooks/useMapFilterOptions.jsx";
+import MapFilterOptions from "./hooks/MapFilterOptions.jsx";
 function FilterAnime({
   filterSelected,
   setFilterSelected,
@@ -118,6 +118,37 @@ function FilterAnime({
       ],
     },
   ];
+  function handleFilterRemove(item) {
+    setFilterSelected((prev) => {
+      return { ...prev, ...{ [item.label]: null } };
+    });
+    setFilterQuerry((prev) => {
+      return { ...prev, ...{ [item.label]: "" } };
+    });
+  }
+  function handleShowFilterItems({ e, item }) {
+    for (const currentFilter of Object.keys(showFilterItems)) {
+      setShowFilterItems((prev) => {
+        return { ...prev, ...{ [currentFilter]: false } };
+      });
+    }
+
+    if (!e.target.classList.contains("selectInp")) {
+      setShowFilterItems((prev) => {
+        return {
+          ...prev,
+          ...{ [item.label]: !prev[item.label] },
+        };
+      });
+    } else {
+      setShowFilterItems((prev) => {
+        return {
+          ...prev,
+          ...{ [item.label]: true },
+        };
+      });
+    }
+  }
   useEffect(() => {
     const handleClickOutside = (event) => {
       const selectDivs = document.querySelectorAll(".selectDiv");
@@ -151,14 +182,7 @@ function FilterAnime({
             <motion.div
               className={`filter${item.label}`}
               onClick={(e) => {
-                let tempVar = { ...showFilterItems };
-
-                if (!e.target.classList.contains("selectInp")) {
-                  tempVar[item.label] = !tempVar[item.label];
-                } else {
-                  tempVar[item.label] = true;
-                }
-                setShowFilterItems(tempVar);
+                handleShowFilterItems({ e: e, item: item });
               }}
             >
               <h5>{item.label}</h5>
@@ -168,10 +192,8 @@ function FilterAnime({
                   type="text"
                   className="selectInp darkBlueBG"
                   placeholder="Any"
-                  onFocus={() => {
-                    let tempVar = { ...showFilterItems };
-                    tempVar[item.label] = true;
-                    setShowFilterItems(tempVar);
+                  onFocus={(e) => {
+                    handleShowFilterItems({ e: e, item: item });
                   }}
                   onChange={(e) => {
                     let tempVar = { ...filterQuerry };
@@ -183,14 +205,13 @@ function FilterAnime({
                   <RiArrowDropDownLine size={40} />
                 ) : (
                   <CiSquareRemove
+                    tabIndex={0}
                     size={40}
                     onClick={() => {
-                      let tempVarQuerry = { ...filterQuerry };
-                      let tempVarFilter = { ...filterSelected };
-                      tempVarFilter[item.label] = null;
-                      tempVarQuerry[item.label] = "";
-                      setFilterSelected(tempVarFilter);
-                      setFilterQuerry(tempVarQuerry);
+                      handleFilterRemove(item);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") handleFilterRemove(item);
                     }}
                   />
                 )}
@@ -209,15 +230,16 @@ function FilterAnime({
             >
               <motion.ul className="selectList darkBlueBG">
                 <AnimatePresence>
-                  {MapFilterOptions({
-                    currentItem: item,
-                    filterQuerry: filterQuerry,
-                    setFilterQuerry: setFilterQuerry,
-                    setShowFilterItems: setShowFilterItems,
-                    setFilterSelected: setFilterSelected,
-                    filterSelected: filterSelected,
-                    showFilterItems: showFilterItems,
-                  })}
+                  {showFilterItems[item.label] &&
+                    MapFilterOptions({
+                      currentItem: item,
+                      filterQuerry: filterQuerry,
+                      setFilterQuerry: setFilterQuerry,
+                      setShowFilterItems: setShowFilterItems,
+                      setFilterSelected: setFilterSelected,
+                      filterSelected: filterSelected,
+                      showFilterItems: showFilterItems,
+                    })}
                 </AnimatePresence>
               </motion.ul>
             </motion.div>

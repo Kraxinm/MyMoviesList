@@ -3,14 +3,11 @@ import NavBar from "./components/navBar/NavBar.jsx";
 import "./assets/css/app.css";
 import { createContext, useEffect, useState } from "react";
 import { Route, Routes, useNavigate } from "react-router-dom";
-import Watching from "./pages/Watching.jsx";
-import Completed from "./pages/Completed.jsx";
-import Favourites from "./pages/Favourites.jsx";
-import WatchList from "./pages/PlanToWatch.jsx";
 
 import WatchListConext from "./components/WatchlistContext.jsx";
 import AnimeDetails from "./pages/animeDetails/AnimeDetails.jsx";
 import SearchAnime from "./pages/Search.jsx";
+import WatchList from "./pages/WatchList.jsx";
 
 export const IsMobileContext = createContext(null);
 
@@ -72,11 +69,9 @@ function App() {
           <Routes>
             <Route element={<Home />} path="/" />
             <Route element={<AnimeDetails />} path="/anime/:id" />
-            <Route element={<Watching />} path="/watching" />
-            <Route element={<Completed />} path="/completed" />
-            <Route element={<Favourites />} path="/favourites" />
+            <Route element={<WatchList />} path="/watchList/:watchListKey" />
+
             <Route element={<SearchAnime />} path="/search/:querry" />
-            <Route element={<WatchList />} path="/planToWatch" />
           </Routes>
         </WatchListConext>
       </IsMobileContext.Provider>

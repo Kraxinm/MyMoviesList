@@ -17,7 +17,12 @@ const cardVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
-function AnimeRow({ rowNameDetails, animeRowToRender, isRecomendation }) {
+function AnimeRow({
+  rowNameDetails,
+  animeRowToRender,
+  isRecomendation,
+  rowEl,
+}) {
   return (
     <div className="rowWrapper">
       {rowNameDetails.status && (
@@ -27,6 +32,7 @@ function AnimeRow({ rowNameDetails, animeRowToRender, isRecomendation }) {
       )}
       <motion.div
         className={`trendingBox animeCardRow ${isRecomendation && "recomendationRow"}`}
+        ref={isRecomendation ? rowEl : ""}
         variants={rowVariants}
         initial={"hidden"}
         animate={"visible"}

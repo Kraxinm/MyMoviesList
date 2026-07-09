@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useContext, useRef, useState } from "react";
 import { watchListContext } from "../WatchlistContext";
 import {
@@ -8,6 +8,7 @@ import {
   IoAddCircle,
   IoListCircleSharp,
 } from "react-icons/io5";
+import "../../assets/css/animeAdd.css";
 import { IsMobileContext } from "../../App";
 function AnimeAdd({ animeOvrOrno, showAdd, animeToRender }) {
   const [showAddDetails, setShowAddDetails] = useState(false);
@@ -62,19 +63,22 @@ function AnimeAdd({ animeOvrOrno, showAdd, animeToRender }) {
         isMobile,
         setShowAddDetails,
       );
-      let tempVar = { ...addNotification };
-      tempVar.type = "addedNotification";
 
-      tempVar.message = `${animeToRender.title.romaji} has been added to ${item.item}`;
+      setAddNotification((prev) => {
+        return {
+          ...prev,
+          ...{
+            message: `${animeToRender.title.romaji} has been added to ${item.item}`,
+            show: true,
+            type: "addedNotification",
+          },
+        };
+      });
 
-      tempVar.show = true;
-
-      setAddNotification(tempVar);
       notificationRef.current = setTimeout(() => {
-        let tempVar1 = { ...tempVar };
-
-        tempVar1.show = false;
-        setAddNotification(tempVar1);
+        setAddNotification((prev) => {
+          return { ...prev, ...{ show: false } };
+        });
       }, 1000);
     } else if (doesCurrentItemExists) {
       updateList(
@@ -85,73 +89,97 @@ function AnimeAdd({ animeOvrOrno, showAdd, animeToRender }) {
         isMobile,
         setShowAddDetails,
       );
-      let tempVar = { ...addNotification };
 
-      tempVar.message = `${animeToRender.title.romaji} has been removed from ${item.item}`;
-
-      tempVar.show = true;
-      tempVar.type = "removedNotification";
-      setAddNotification(tempVar);
+      setAddNotification((prev) => {
+        return {
+          ...prev,
+          ...{
+            message: `${animeToRender.title.romaji} has been removed from ${item.item}`,
+            show: true,
+            type: "removedNotification",
+          },
+        };
+      });
 
       notificationRef.current = setTimeout(() => {
-        let tempVar1 = { ...tempVar };
-
-        tempVar1.show = false;
-        setAddNotification(tempVar1);
+        setAddNotification((prev) => {
+          return { ...prev, ...{ show: false } };
+        });
       }, 1000);
     }
   }
   return (
-    <div
+    <motion.div
       className={animeOvrOrno ? "aniOvrAddDiv" : `aniCardAddDiv`}
       onMouseEnter={() => setShowAddDetails(true)}
       onMouseLeave={() => setShowAddDetails(false)}
     >
-      <motion.div
-        className={animeOvrOrno ? "ovrAddToWhat" : `addToWhat`}
-        initial={{ scale: 0, opacity: 0 }}
-        animate={
-          showAddDetails ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }
+      <AnimatePresence>
+        {
+          <motion.div
+            className={animeOvrOrno ? "ovrAddToWhat" : `addToWhat`}
+            initial={{ scale: 0, opacity: 0 }}
+            animate={
+              animeOvrOrno
+                ? { opacity: 1, scale: 1 }
+                : showAddDetails
+                  ? { scale: 1, opacity: 1 }
+                  : { scale: 0, opacity: 0 }
+            }
+            transition={{ type: "spring", duration: "0.4" }}
+          >
+            {addItems.map((item, index) => {
+              return (
+                <button
+                  className={`iconButtons`}
+                  key={index}
+                  tabIndex={showAddDetails ? 0 : -1}
+                >
+                  <item.icon
+                    className={
+                      animeOvrOrno
+                        ? "ovrAddToIcon allAddIcons"
+                        : `addToIcon allAddIcons`
+                    }
+                    size={"100%"}
+                    onClick={() => handleAdd(item, index)}
+                    id={`addTo${item.item}`}
+                  />
+                </button>
+              );
+            })}
+          </motion.div>
         }
-        transition={{ type: "spring", duration: "0.4" }}
-      >
-        {addItems.map((item, index) => {
-          return (
-            <button
-              className="iconButtons"
-              key={index}
-              tabIndex={!showAddDetails ? -1 : undefined}
-            >
-              <item.icon
-                className={animeOvrOrno ? "ovrAddToIcon" : `addToIcon`}
-                size={"100%"}
-                onClick={() => handleAdd(item, index)}
-              />
-            </button>
-          );
-        })}
-      </motion.div>
-
-      <motion.div
-        onClick={() => {
-          setShowAddDetails((prev) => !prev);
-        }}
-        className={animeOvrOrno ? "aniOvrAdd" : `aniCardAdd`}
-        animate={
-          navigator.maxTouchPoints > 0 ||
-          (!window.matchMedia("(pointer: fine)").matches && animeOvrOrno)
-            ? { opacity: 1, scale: 1 }
-            : showAdd
+      </AnimatePresence>
+      {!animeOvrOrno && (
+        <motion.div
+          onClick={() => {
+            setShowAddDetails((prev) => !prev);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              setShowAddDetails((prev) => {
+                return !prev;
+              });
+            }
+          }}
+          className={animeOvrOrno ? "aniOvrAdd" : `aniCardAdd`}
+          tabIndex={0}
+          animate={
+            navigator.maxTouchPoints > 0 ||
+            !window.matchMedia("(pointer: fine)").matches ||
+            showAdd
               ? { opacity: 1, scale: 1 }
               : { opacity: 0, scale: 0 }
-        }
-        transition={{ type: "spring", duration: 0.8 }}
-      >
-        <button className="iconButtons" tabIndex={!showAdd ? -1 : undefined}>
-          <IoAddCircle size={"100%"} className="addIcon" />
-        </button>
-      </motion.div>
-    </div>
+          }
+          transition={{ type: "spring", duration: 0.8 }}
+        >
+          <button className="iconButtons">
+            <IoAddCircle size={"100%"} className="addIcon allAddIcons" />
+          </button>
+        </motion.div>
+      )}
+    </motion.div>
   );
 }
 export default AnimeAdd;

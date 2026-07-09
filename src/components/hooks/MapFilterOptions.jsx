@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { object } from "motion/react-client";
-function useMapFilterOptions({
+function MapFilterOptions({
   currentItem,
   filterQuerry,
   setFilterQuerry,
@@ -42,6 +42,10 @@ function useMapFilterOptions({
             layout
             whileHover={{ background: "#62478f", color: "#ffffff" }}
             onClick={() => handleOptionClick(item)}
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") handleOptionClick(item);
+            }}
           >
             {item.label}
           </motion.li>
@@ -57,6 +61,10 @@ function useMapFilterOptions({
           onClick={() => {
             handleOptionClick(item);
           }}
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") handleOptionClick(item);
+          }}
         >
           {item.label}
         </motion.li>
@@ -64,4 +72,4 @@ function useMapFilterOptions({
     });
   }
 }
-export default useMapFilterOptions;
+export default MapFilterOptions;

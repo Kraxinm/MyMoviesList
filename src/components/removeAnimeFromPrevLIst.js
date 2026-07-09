@@ -11,7 +11,7 @@ function removeAnimeFromPrevList({ animeToRender, item, dupedLists }) {
     }
   }
 
-  if (item !== "favourites" && keys) {
+  if (item.item !== "favourites" && keys) {
     const updatedData = dupedLists[keys]?.data.filter(
       (filterItem) => filterItem.id !== animeToRender.id,
     );

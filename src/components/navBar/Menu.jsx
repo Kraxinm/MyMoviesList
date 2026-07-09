@@ -16,8 +16,8 @@ function Menu({ setShowMenu, showMenu, menuItems, setMenuItems }) {
         transition={{ type: "keyframes", duration: 0.4 }}
       >
         <div className="menuHead">
-          <img src={webLogo} alt="My Anime Mobile logo" />
           <MdClose className="closeMenu" onClick={() => setShowMenu(false)} />
+          <img src={webLogo} alt="My Anime Mobile logo" />
         </div>
         <div className="menuList">
           <ul>
